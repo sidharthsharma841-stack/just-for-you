@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy Friendship Day ❤️</title>
+
+<style>
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:Arial,Helvetica,sans-serif;
+}
+
+body{
+overflow:hidden;
+height:100vh;
+display:flex;
+justify-content:center;
+align-items:center;
+background:linear-gradient(-45deg,#ff758c,#ff7eb3,#7afcff,#6a89ff);
+background-size:400% 400%;
+animation:bg 10s ease infinite;
+}
+
+@keyframes bg{
+0%{background-position:0% 50%;}
+50%{background-position:100% 50%;}
+100%{background-position:0% 50%;}
+}
+
+.card{
+position:relative;
+width:90%;
+max-width:400px;
+padding:30px;
+text-align:center;
+background:rgba(255,255,255,.18);
+backdrop-filter:blur(12px);
+border-radius:25px;
+color:white;
+box-shadow:0 8px 30px rgba(0,0,0,.25);
+z-index:5;
+}
+
+h1{
+font-size:2rem;
+margin-bottom:15px;
+}
+
+p{
+line-height:1.6;
+font-size:16px;
+}
+
+button{
+margin-top:20px;
+padding:14px 28px;
+border:none;
+border-radius:40px;
+background:#fff;
+color:#ff4081;
+font-size:17px;
+font-weight:bold;
+cursor:pointer;
+transition:.3s;
+}
+
+button:hover{
+transform:scale(1.08);
+}
+
+#msg{
+margin-top:20px;
+font-size:18px;
+font-weight:bold;
+}
+
+canvas{
+position:fixed;
+top:0;
+left:0;
+pointer-events:none;
+z-index:1;
+}
+
+.heart{
+position:absolute;
+color:white;
+font-size:20px;
+animation:float linear infinite;
+opacity:.8;
+}
+
+@keyframes float{
+from{
+transform:translateY(110vh);
+opacity:1;
+}
+to{
+transform:translateY(-120vh);
+opacity:0;
+}
+}
+
+@media(max-width:480px){
+
+.card{
+padding:25px;
+}
+
+h1{
+font-size:1.7rem;
+}
+
+p{
+font-size:15px;
+}
+
+button{
+width:100%;
+}
+
+}
+</style>
+
+</head>
+<body>
+
+<canvas id="confetti"></canvas>
+
+<div class="card">
+
+<h1>💖 Happy Friendship Day 💖</h1>
+
+<p>
+True friendship is one of life's greatest gifts.
+Thank you for always being there.
+May our friendship stay strong forever.
+</p>
+
+<button onclick="celebrate()">
+🎉 Celebrate
+</button>
+
+<div id="msg"></div>
+
+</div>
+
+<script>
+
+// Floating Hearts
+
+for(let i=0;i<30;i++){
+
+let heart=document.createElement("div");
+heart.className="heart";
+heart.innerHTML="❤";
+
+heart.style.left=Math.random()*100+"vw";
+heart.style.animationDuration=(5+Math.random()*5)+"s";
+heart.style.fontSize=(15+Math.random()*25)+"px";
+heart.style.animationDelay=Math.random()*5+"s";
+
+document.body.appendChild(heart);
+
+}
+
+// Confetti
+
+const canvas=document.getElementById("confetti");
+const ctx=canvas.getContext("2d");
+
+canvas.width=innerWidth;
+canvas.height=innerHeight;
+
+let confetti=[];
+
+function randomColor(){
+
+const colors=[
+"#ff4081",
+"#FFD700",
+"#00E5FF",
+"#76FF03",
+"#FF9800",
+"#ffffff"
+];
+
+return colors[Math.floor(Math.random()*colors.length)];
+
+}
+
+function createConfetti(){
+
+confetti=[];
+
+for(let i=0;i<250;i++){
+
+confetti.push({
+
+x:Math.random()*canvas.width,
+y:Math.random()*canvas.height-canvas.height,
+r:Math.random()*6+3,
+d:Math.random()*250,
+color:randomColor(),
+tilt:Math.random()*10-10,
+speed:Math.random()*4+2
+
+});
+
+}
+
+}
+
+function draw(){
+
+ctx.clearRect(0,0,canvas.width,canvas.height);
+
+confetti.forEach(c=>{
+
+ctx.beginPath();
+ctx.fillStyle=c.color;
+ctx.fillRect(c.x,c.y,c.r,c.r*2);
+
+});
+
+update();
+
+requestAnimationFrame(draw);
+
+}
+
+function update(){
+
+confetti.forEach(c=>{
+
+c.y+=c.speed;
+c.x+=Math.sin(c.d);
+
+if(c.y>canvas.height){
+
+c.y=-20;
+c.x=Math.random()*canvas.width;
+
+}
+
+});
+
+}
+
+draw();
+
+function celebrate(){
+
+document.getElementById("msg").innerHTML=
+"🌸 Happy Friendship Day! Wishing you endless joy, laughter, and unforgettable memories! ❤️";
+
+createConfetti();
+
+}
+
+window.onresize=function(){
+
+canvas.width=innerWidth;
+canvas.height=innerHeight;
+
+};
+
+</script>
+
+</body>
+</html>
